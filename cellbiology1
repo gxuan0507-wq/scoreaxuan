@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cell Biology STBP1023: Interactive Guide (Offline)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 300px; }
+        .tab-btn.active, .app-tab-btn.active { border-bottom: 2px solid #d97706; color: #d97706; font-weight: 600; }
+        .tab-btn, .app-tab-btn { padding-bottom: 8px; color: #525252; font-weight: 500; transition: color 0.2s; }
+        .tab-btn:hover, .app-tab-btn:hover { color: #d97706; }
+        
+        /* Flowchart Styles */
+        .flowchart-step { transition: all 0.3s ease-in-out; opacity: 0.6; transform: scale(0.98); }
+        .flowchart-step.active-step { opacity: 1; transform: scale(1); background-color: #fffbeb; border-color: #d97706; box-shadow: 0 4px 14px 0 rgba(217, 119, 6, 0.2); }
+        .flowchart-step.dimmed { opacity: 0.3; }
+        
+        .arrow { position: relative; padding-left: 20px; color: #78716c; }
+        .arrow::before { content: '→'; position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: #d6d3d1; }
+
+        /* Chat Bubble */
+        .chat-bubble { position: relative; padding: 15px; border-radius: 15px; margin-bottom: 10px; max-width: 80%; }
+        .chat-user { background-color: #e0f2fe; color: #0369a1; margin-left: auto; border-bottom-right-radius: 2px; }
+        .chat-ai { background-color: #fef3c7; color: #92400e; margin-right: auto; border-bottom-left-radius: 2px; }
+
+        /* Simple Pulse for simulation */
+        .pulse { animation: pulse-animation 1s infinite; }
+        @keyframes pulse-animation {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-neutral-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-amber-100">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-amber-700">Cell Biology STBP1023</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">Overview</a>
+                        <a href="#cell-types" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">Cell Types</a>
+                        <a href="#toolkit" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">Toolkit</a>
+                        <a href="#roleplay" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">✨ Chat</a>
+                        <a href="#simulation-lab" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">Study Lab</a>
+                        <a href="#applications" class="text-neutral-600 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium">Applications</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <select id="mobile-nav" class="bg-white border border-neutral-300 rounded-md py-1 px-2 text-sm text-neutral-700">
+                        <option value="#home">Overview</option>
+                        <option value="#cell-types">Cell Types</option>
+                        <option value="#toolkit">Toolkit</option>
+                        <option value="#roleplay">✨ Chat</option>
+                        <option value="#simulation-lab">Study Lab</option>
+                        <option value="#applications">Applications</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Section 1: Overview -->
+        <section id="home" class="mb-16">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">Part I: Overview of the Cell</h2>
+            <p class="text-lg text-neutral-600 mb-8">This section covers the fundamental principles that define all life: the Cell Theory, the definition of a cell, and the basic properties shared by all living cells.</p>
+
+            <!-- Dashboard -->
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- Highlights -->
+                <div class="bg-green-50 border border-green-200 p-6 rounded-lg shadow-sm">
+                    <h4 class="text-xl font-semibold text-green-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">⭐</span> Your Highlights
+                    </h4>
+                    <ul class="list-disc list-inside space-y-2 text-green-900 text-sm">
+                        <li><strong>Core Concepts:</strong> Cell Theory, Prokaryote vs Eukaryote, Technique goals.</li>
+                        <li><strong>Cell Fractionation:</strong> Homogenization → Centrifugation. Pellet Order: Nucleus > Mitochondria > Microsomes.</li>
+                        <li><strong>Biochemical Assays:</strong> Purpose of MTT (Viability), Tyrosinase (Whitening), Elastase (Anti-wrinkle).</li>
+                    </ul>
+                </div>
+                <!-- Focus Areas -->
+                <div class="bg-amber-100 border border-amber-200 p-6 rounded-lg shadow-sm">
+                    <h4 class="text-xl font-semibold text-amber-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">🎯</span> Focus Areas for Review
+                    </h4>
+                    <ul class="list-inside space-y-2 text-amber-900 text-sm">
+                        <li class="font-semibold">Marker Enzymes:</li>
+                        <li class="pl-4 text-xs">Mitochondria: Succinate Dehydrogenase</li>
+                        <li class="pl-4 text-xs">Microsomes (ER): Glucose-6-Phosphatase</li>
+                        <li class="pl-4 text-xs">Lysosomes: Acid Phosphatase</li>
+                        <li class="pl-4 text-xs">Cytosol: Lactate Dehydrogenase</li>
+                        <li class="mt-2"><strong>Interpretation:</strong> mRNA (RT-qPCR) ≠ Protein (Western Blot).</li>
+                        <li><strong>Microscopy:</strong> Confocal (3D internal/live) vs SEM (3D external/dead).</li>
+                        <li><strong>E. coli:</strong> main limitation is lacking the **ER/Golgi** for post-translational modifications.</li>
+                        <li><strong>Sorting:</strong> FACS (Purity/Slow) vs MACS (Yield/Fast).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Restored Text Sections -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow border border-amber-100">
+                    <h3 class="text-xl font-bold text-neutral-800 mb-3">The Cell Theory</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-neutral-700">
+                        <li>All organisms and living things are composed of one or more cells.</li>
+                        <li>The cell is the structural and functional unit of life.</li>
+                        <li>Cells can arise only by division from a pre-existing cell.</li>
+                    </ol>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow border border-amber-100">
+                    <h3 class="text-xl font-bold text-neutral-800 mb-3">Basic Properties of Cells</h3>
+                    <ul class="list-disc list-inside space-y-2 text-neutral-700 text-sm">
+                        <li>Possessing a genetic program (DNA).</li>
+                        <li>Being capable of producing more of themselves.</li>
+                        <li>Acquiring and utilizing energy (metabolism).</li>
+                        <li>Carrying out a variety of chemical reactions.</li>
+                        <li>Engaging in mechanical activities.</li>
+                        <li>Responding to stimuli.</li>
+                        <li>Self-regulation and differentiation.</li>
+                        <li>Evolving.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Cell Types -->
+        <section id="cell-types" class="mb-16 pt-8 border-t border-amber-200">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">Prokaryotic vs. Eukaryotic Cells</h2>
+            
+            <!-- Static Comparison -->
+            <div class="bg-white overflow-hidden shadow-md rounded-lg border border-amber-100 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-amber-100">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-neutral-800 mb-3">Prokaryotic Cells</h3>
+                        <p class="text-sm text-neutral-500 italic mb-4">"Before Nucleus"</p>
+                        <ul class="space-y-3 text-neutral-700">
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">DNA:</span> <span>Circular loop in Nucleoid (No membrane).</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Size:</span> <span>Generally smaller (1-5 µm).</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Organelles:</span> <span>No membrane-bound organelles.</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Examples:</span> <span>Bacteria, Archaea.</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-amber-50/30">
+                        <h3 class="text-2xl font-semibold text-neutral-800 mb-3">Eukaryotic Cells</h3>
+                        <p class="text-sm text-neutral-500 italic mb-4">"True Nucleus"</p>
+                        <ul class="space-y-3 text-neutral-700">
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">DNA:</span> <span>Linear chromosomes in Nucleus.</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Size:</span> <span>Generally larger (10-100 µm).</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Organelles:</span> <span>Many (Mitochondria, ER, Golgi, etc.).</span></li>
+                            <li class="flex"><span class="font-bold w-24 text-amber-600">Examples:</span> <span>Protists, Fungi, Plants, Animals.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURE 1: Custom Comparison Tool (Offline Simulation) -->
+            <div class="bg-gradient-to-r from-amber-100 to-amber-50 p-6 rounded-lg border border-amber-200 shadow-inner">
+                <h3 class="text-xl font-bold text-amber-800 mb-2 flex items-center gap-2">
+                    ✨ Interactive Bio-Comparator
+                </h3>
+                <p class="text-sm text-neutral-600 mb-4">Compare terms (e.g., "Cilia vs Flagella"). <span class="text-xs italic text-amber-600">*Offline Mode active.</span></p>
+                
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input id="compare-1" type="text" placeholder="Term 1 (e.g. Cilia)" class="flex-1 p-2 border rounded shadow-sm">
+                    <span class="self-center font-bold text-amber-600">VS</span>
+                    <input id="compare-2" type="text" placeholder="Term 2 (e.g. Flagella)" class="flex-1 p-2 border rounded shadow-sm">
+                    <button onclick="runComparison()" class="bg-amber-600 text-white px-6 py-2 rounded shadow hover:bg-amber-700 transition">Compare</button>
+                </div>
+                <div id="comparison-result" class="mt-4 hidden p-4 bg-white rounded border border-amber-200 text-sm leading-relaxed"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Toolkit -->
+        <section id="toolkit" class="mb-16 pt-8 border-t border-amber-200">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">Part II: The Cell Biology Toolkit</h2>
+
+            <!-- Toolkit Tabs -->
+            <div class="mb-6 border-b border-amber-200">
+                <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'isolate')">Isolate Cells</button>
+                    <button class="tab-btn" onclick="openTab(event, 'see')">See Cells (Microscopy)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'investigate')">Investigate Function</button>
+                </nav>
+            </div>
+
+            <!-- Toolkit Content -->
+            <div>
+                <!-- Isolate Tab -->
+                <div class="tab-content" id="isolate">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                         <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="font-bold text-amber-700">Selective Medium</h4>
+                            <p class="text-sm mt-2">Isolates bacteria by inhibiting others or using specific nutrients.</p>
+                        </div>
+                         <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="font-bold text-amber-700">Density Gradient Centrifugation</h4>
+                            <p class="text-sm mt-2">Separates organelles by density. They migrate to equilibrium points.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100 relative group">
+                            <h4 class="font-bold text-amber-700">MACS (Magnetic)</h4>
+                            <p class="text-sm mt-2">Uses magnetic beads + antibodies. <br><strong>Pros:</strong> Fast, simple.<br><strong>Cons:</strong> Lower purity.</p>
+                            <button onclick="generateAnalogy('MACS')" class="mt-3 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded hover:bg-amber-200 w-full text-left flex items-center gap-1">✨ Analogy</button>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="font-bold text-amber-700">FACS (Fluorescence)</h4>
+                            <p class="text-sm mt-2">Sorts cells one by one using lasers.<br><strong>Pros:</strong> High purity.<br><strong>Cons:</strong> Slow, expensive.</p>
+                            <button onclick="generateAnalogy('FACS')" class="mt-3 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded hover:bg-amber-200 w-full text-left flex items-center gap-1">✨ Analogy</button>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="font-bold text-amber-700">Laser Microdissection</h4>
+                            <p class="text-sm mt-2">Cuts specific cells from a tissue slice using a laser.</p>
+                            <button onclick="generateAnalogy('Laser')" class="mt-3 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded hover:bg-amber-200 w-full text-left flex items-center gap-1">✨ Analogy</button>
+                        </div>
+                    </div>
+                    <div id="analogy-output" class="mt-4 p-4 bg-purple-50 border border-purple-100 rounded text-purple-800 hidden italic"></div>
+                </div>
+
+                <!-- See Tab -->
+                <div class="tab-content hidden" id="see">
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="text-xl font-semibold text-amber-700 mb-2">Light Microscopy</h4>
+                            <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1">
+                                <li><strong>Bright-field:</strong> Standard view.</li>
+                                <li><strong>Fluorescence:</strong> Dyes label specific molecules.</li>
+                                <li><strong>Confocal:</strong> 3D Optical Slices (Sharp).</li>
+                            </ul>
+                            <button onclick="generateAnalogy('Confocal')" class="mt-3 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded hover:bg-amber-200 w-full text-left flex items-center gap-1">✨ Explain Confocal Analogy</button>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="text-xl font-semibold text-amber-700 mb-2">Electron Microscopy (EM)</h4>
+                            <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1">
+                                <li><strong>TEM (Transmission):</strong> Through sample (Internal structure).</li>
+                                <li><strong>SEM (Scanning):</strong> Surface (3D topography).</li>
+                            </ul>
+                            <button onclick="generateAnalogy('TEMSEM')" class="mt-3 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded hover:bg-amber-200 w-full text-left flex items-center gap-1">✨ Explain TEM/SEM Analogy</button>
+                        </div>
+                    </div>
+                    <div id="analogy-output-see" class="mt-4 p-4 bg-purple-50 border border-purple-100 rounded text-purple-800 hidden italic"></div>
+                </div>
+
+                <!-- Investigate Tab -->
+                <div class="tab-content hidden" id="investigate">
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-amber-100">
+                        <h4 class="text-xl font-semibold text-amber-700 mb-3">Marker Enzymes: The Chart</h4>
+                        <p class="text-sm text-neutral-600 mb-4">Select an organelle to see its specific marker enzyme levels relative to others.</p>
+                        
+                        <div class="mb-4">
+                            <select id="organelle-select" class="w-full max-w-xs bg-white border border-neutral-300 rounded-md py-2 px-3 text-sm shadow-sm">
+                                <option value="Mitochondria">Mitochondria</option>
+                                <option value="Lysosomes">Lysosomes</option>
+                                <option value="Microsomes">Microsomes (ER)</option>
+                                <option value="Cytosol">Cytosol</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="markerEnzymeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURE 2: Roleplay Section (Offline Simulation) -->
+        <section id="roleplay" class="mb-16 pt-8 border-t border-amber-200">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">✨ Chat with an Organelle</h2>
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-amber-200 flex flex-col md:flex-row h-[500px]">
+                <div class="w-full md:w-1/3 bg-amber-50 p-6 border-r border-amber-100">
+                    <h3 class="font-bold text-amber-800 mb-4">Select Persona</h3>
+                    <div class="space-y-3">
+                        <button onclick="setPersona('Nucleus')" class="w-full text-left p-3 rounded bg-white border border-amber-200 hover:border-amber-400 hover:shadow-md transition group">
+                            <div class="font-bold text-purple-700">The Nucleus</div>
+                            <div class="text-xs text-gray-500">The Boss. Controls everything.</div>
+                        </button>
+                        <button onclick="setPersona('Mitochondria')" class="w-full text-left p-3 rounded bg-white border border-amber-200 hover:border-amber-400 hover:shadow-md transition">
+                            <div class="font-bold text-orange-600">Mitochondria</div>
+                            <div class="text-xs text-gray-500">High energy! Obsessed with ATP.</div>
+                        </button>
+                        <button onclick="setPersona('Lysosome')" class="w-full text-left p-3 rounded bg-white border border-amber-200 hover:border-amber-400 hover:shadow-md transition">
+                            <div class="font-bold text-green-600">Lysosome</div>
+                            <div class="text-xs text-gray-500">The Recycler. Hungry.</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 flex flex-col bg-white">
+                    <div id="chat-header" class="p-4 border-b border-gray-100 font-bold text-gray-700 bg-gray-50">Select a character...</div>
+                    <div id="chat-history" class="flex-1 p-6 overflow-y-auto bg-gray-50/50"></div>
+                    <div class="p-4 border-t border-gray-100 bg-white">
+                        <div class="flex gap-2">
+                            <input id="chat-input" type="text" class="flex-1 border border-gray-300 rounded-full px-4 py-2 focus:outline-none focus:border-amber-500" placeholder="Type your question..." disabled>
+                            <button id="chat-send" onclick="sendChatMessage()" class="bg-amber-600 text-white rounded-full p-2 w-10 h-10 flex items-center justify-center hover:bg-amber-700 disabled:opacity-50" disabled>↑</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3.5: Study Lab (Offline Simulation) -->
+        <section id="simulation-lab" class="mb-16 pt-8 border-t border-amber-200">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">✨ Study Lab: Experimental Designer</h2>
+            <p class="text-neutral-600 mb-4">Enter a keyword (e.g., "wrinkle", "whitening", "mitochondria") to simulate an experimental design protocol.</p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-amber-100">
+                <div class="mb-4">
+                    <textarea id="ai-prompt" rows="3" class="w-full p-3 border border-neutral-300 rounded-md shadow-sm focus:ring-2 focus:ring-amber-500 outline-none font-sans" placeholder="e.g. How do I test for anti-wrinkle efficacy?"></textarea>
+                </div>
+                <button onclick="runSimulation()" id="ai-submit-btn" class="bg-amber-600 text-white px-5 py-2 rounded-md shadow hover:bg-amber-700 transition flex items-center gap-2">
+                    <span>Generate Protocol</span>
+                </button>
+                <div id="ai-output" class="mt-6 hidden">
+                    <h4 class="text-sm font-bold text-amber-800 uppercase tracking-wider mb-2">Research Protocol</h4>
+                    <div id="ai-content" class="p-4 bg-amber-50 border border-amber-200 rounded-md text-neutral-700 text-sm leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Applications -->
+        <section id="applications" class="mb-16 pt-8 border-t border-amber-200">
+            <h2 class="text-3xl font-bold text-amber-700 mb-4">Part III: Applications & Case Studies</h2>
+
+            <div class="mb-6 border-b border-amber-200">
+                <nav class="-mb-px flex space-x-8">
+                    <button class="app-tab-btn active" onclick="openAppTab(event, 'models')">Model Organisms</button>
+                    <button class="app-tab-btn" onclick="openAppTab(event, 'cosmetic')">Cosmetic Workflow</button>
+                </nav>
+            </div>
+
+            <div>
+                <!-- Models Tab -->
+                <div class="app-tab-content" id="models">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="text-lg font-bold text-amber-700">E. coli (Bacteria)</h4>
+                            <p class="text-sm text-neutral-600">The "workhorse" of molecular biology. Ideal for cloning but lacks Golgi for complex protein mods.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow border border-amber-100">
+                            <h4 class="text-lg font-bold text-amber-700">Cosmetic Study Cells</h4>
+                            <ul class="list-disc list-inside text-sm text-neutral-600 mt-2">
+                                <li><strong>Keratinocytes:</strong> Main epidermis cells.</li>
+                                <li><strong>Melanocytes:</strong> Produce melanin (pigment).</li>
+                                <li><strong>Fibroblasts:</strong> Produce collagen and elastin.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cosmetic Workflow Tab -->
+                <div class="app-tab-content hidden" id="cosmetic">
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-amber-100">
+                        <h3 class="text-lg font-bold mb-4 text-center">Cosmetic Efficacy Testing Flowchart</h3>
+                        <div class="flex justify-center gap-4 mb-8">
+                            <button onclick="highlightPath('whitening')" class="bg-amber-100 text-amber-800 px-4 py-2 rounded text-sm hover:bg-amber-200">Highlight Whitening</button>
+                            <button onclick="highlightPath('wrinkle')" class="bg-amber-100 text-amber-800 px-4 py-2 rounded text-sm hover:bg-amber-200">Highlight Anti-Wrinkle</button>
+                            <button onclick="highlightPath('reset')" class="bg-gray-100 text-gray-600 px-4 py-2 rounded text-sm hover:bg-gray-200">Reset</button>
+                        </div>
+                        <div class="space-y-4 max-w-2xl mx-auto">
+                            <div id="step-start" class="flowchart-step active-step bg-white p-3 rounded shadow border border-amber-100 text-center">
+                                <strong>Start:</strong> New Extract X
+                            </div>
+                            <div class="text-center text-gray-400">↓</div>
+                            <div id="step-mtt" class="flowchart-step active-step bg-white p-3 rounded shadow border border-amber-100 text-center">
+                                <strong>MTT Assay:</strong> Is it toxic to cells?
+                            </div>
+                            <div class="text-center text-gray-400">↓ (If Safe)</div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <div id="step-melano" class="flowchart-step bg-white p-3 rounded shadow border border-amber-100 text-center">Use <strong>Melanocytes</strong></div>
+                                    <div class="text-center text-gray-400">↓</div>
+                                    <div id="step-tyro" class="flowchart-step bg-white p-3 rounded shadow border border-amber-100 text-center text-sm"><strong>Assay:</strong> Tyrosinase Activity & Melanin Content</div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div id="step-fibro" class="flowchart-step bg-white p-3 rounded shadow border border-amber-100 text-center">Use <strong>Fibroblasts</strong></div>
+                                    <div class="text-center text-gray-400">↓</div>
+                                    <div id="step-elastase" class="flowchart-step bg-white p-3 rounded shadow border border-amber-100 text-center text-sm"><strong>Assay:</strong> Elastase/Collagenase & Collagen Synthesis</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-amber-100 py-8 text-center">
+        <p class="text-neutral-500 text-sm">Interactive Study Guide based on STBP1023. For educational purposes only.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- TABS LOGIC ---
+        function openTab(evt, tabName) {
+            const tabContent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContent.length; i++) { tabContent[i].classList.add("hidden"); }
+            const tabLinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabLinks.length; i++) { tabLinks[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.remove("hidden");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function openAppTab(evt, tabName) {
+            const tabContent = document.getElementsByClassName("app-tab-content");
+            for (let i = 0; i < tabContent.length; i++) { tabContent[i].classList.add("hidden"); }
+            const tabLinks = document.getElementsByClassName("app-tab-btn");
+            for (let i = 0; i < tabLinks.length; i++) { tabLinks[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.remove("hidden");
+            evt.currentTarget.classList.add("active");
+        }
+
+        document.getElementById('mobile-nav').addEventListener('change', function() {
+            document.querySelector(this.value).scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // --- CHART.JS LOGIC ---
+        const ctx = document.getElementById('markerEnzymeChart').getContext('2d');
+        const dataSets = {
+            'Mitochondria': [90, 10, 15, 5], 'Lysosomes': [5, 90, 10, 5],
+            'Microsomes': [10, 15, 90, 5], 'Cytosol': [5, 5, 10, 95]
+        };
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Succinate Dehydrogenase', 'Acid Phosphatase', 'Glucose-6-Phosphatase', 'Lactate Dehydrogenase'],
+                datasets: [{
+                    label: 'Relative Enzyme Activity (%)', data: dataSets['Mitochondria'],
+                    backgroundColor: ['rgba(217, 119, 6, 0.8)', 'rgba(200, 200, 200, 0.5)', 'rgba(200, 200, 200, 0.5)', 'rgba(200, 200, 200, 0.5)'],
+                    borderColor: 'rgba(217, 119, 6, 1)', borderWidth: 1
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        document.getElementById('organelle-select').addEventListener('change', function() {
+            const selection = this.value;
+            chart.data.datasets[0].data = dataSets[selection];
+            const colors = ['rgba(200, 200, 200, 0.5)', 'rgba(200, 200, 200, 0.5)', 'rgba(200, 200, 200, 0.5)', 'rgba(200, 200, 200, 0.5)'];
+            let highlightIndex = 0;
+            if(selection === 'Mitochondria') highlightIndex = 0;
+            if(selection === 'Lysosomes') highlightIndex = 1;
+            if(selection === 'Microsomes') highlightIndex = 2;
+            if(selection === 'Cytosol') highlightIndex = 3;
+            colors[highlightIndex] = 'rgba(217, 119, 6, 0.8)';
+            chart.data.datasets[0].backgroundColor = colors;
+            chart.update();
+        });
+
+        // --- FLOWCHART LOGIC ---
+        function highlightPath(path) {
+            const steps = document.querySelectorAll('.flowchart-step');
+            steps.forEach(step => { step.classList.remove('active-step', 'dimmed'); step.classList.add('active-step'); });
+            if (path === 'reset') return;
+            steps.forEach(step => step.classList.add('dimmed'));
+            steps.forEach(step => step.classList.remove('active-step'));
+            document.getElementById('step-start').classList.remove('dimmed');
+            document.getElementById('step-start').classList.add('active-step');
+            document.getElementById('step-mtt').classList.remove('dimmed');
+            document.getElementById('step-mtt').classList.add('active-step');
+
+            if (path === 'whitening') {
+                document.getElementById('step-melano').classList.remove('dimmed'); document.getElementById('step-melano').classList.add('active-step');
+                document.getElementById('step-tyro').classList.remove('dimmed'); document.getElementById('step-tyro').classList.add('active-step');
+            } else if (path === 'wrinkle') {
+                document.getElementById('step-fibro').classList.remove('dimmed'); document.getElementById('step-fibro').classList.add('active-step');
+                document.getElementById('step-elastase').classList.remove('dimmed'); document.getElementById('step-elastase').classList.add('active-step');
+            }
+        }
+
+        // --- OFFLINE SIMULATION LOGIC (NO AI) ---
+
+        // 1. STUDY LAB (Experimental Designer)
+        function runSimulation() {
+            const input = document.getElementById('ai-prompt').value.toLowerCase();
+            const btn = document.getElementById('ai-submit-btn');
+            const outputDiv = document.getElementById('ai-output');
+            const contentDiv = document.getElementById('ai-content');
+
+            btn.disabled = true;
+            btn.innerHTML = `<span>Designing...</span>`;
+            outputDiv.classList.remove('hidden');
+            contentDiv.innerHTML = "<span class='pulse'>Scanning protocol database...</span>";
+
+            setTimeout(() => {
+                let response = "";
+                if (input.includes("wrinkle") || input.includes("aging")) {
+                    response = "<strong>Experimental Design for Anti-Aging:</strong><br><br>1. <strong>Cell Model:</strong> Human Dermal Fibroblasts.<br>2. <strong>Treatment:</strong> Apply your compound for 24-48h.<br>3. <strong>Assays:</strong><br> - Check <em>MMP-1/Elastase</em> activity (enzyme inhibition).<br> - Measure <em>Pro-collagen Type I</em> synthesis (ELISA).<br> - Perform RT-qPCR for collagen gene expression.";
+                } else if (input.includes("white") || input.includes("pigment") || input.includes("melanin")) {
+                    response = "<strong>Experimental Design for Whitening:</strong><br><br>1. <strong>Cell Model:</strong> Melanocytes or B16 Melanoma cells.<br>2. <strong>Assays:</strong><br> - <em>Tyrosinase Activity Assay</em> (This is the rate-limiting enzyme).<br> - <em>Melanin Content Assay</em> (Measure pigment reduction).<br> - <em>DOPA staining</em>.";
+                } else if (input.includes("toxic") || input.includes("viability") || input.includes("safe")) {
+                    response = "<strong>Cytotoxicity Screening:</strong><br><br>Before any efficacy testing, you must prove safety.<br>1. <strong>Assay:</strong> MTT Assay (measures mitochondrial activity).<br>2. <strong>Interpretation:</strong> If cell viability is < 80% compared to control, the concentration is toxic.";
+                } else if (input.includes("mitochondria") || input.includes("fraction")) {
+                    response = "<strong>Protocol to Isolate Mitochondria:</strong><br><br>1. <strong>Homogenize</strong> tissue in isotonic sucrose buffer.<br>2. <strong>Centrifuge</strong> at 600g (10 min) -> Pellet Nuclei.<br>3. Take Supernatant.<br>4. <strong>Centrifuge</strong> at 15,000g (15 min) -> <strong>Pellet contains Mitochondria</strong>.<br>5. Verify with <em>Succinate Dehydrogenase</em> marker.";
+                } else {
+                    response = "<strong>General Experimental Framework:</strong><br><br>1. Define Question.<br>2. Select Model (Bacteria? Yeast? Mammalian Cell?).<br>3. Determine Endpoint (Growth? Gene expression? Protein level?).<br>4. Select Technique (PCR? Western Blot? Microscopy?).<br><em>Try asking specifically about 'wrinkles', 'whitening', or 'mitochondria'.</em>";
+                }
+                contentDiv.innerHTML = response;
+                btn.disabled = false;
+                btn.innerHTML = `<span>Generate Protocol</span>`;
+            }, 1000);
+        }
+
+        // 2. ANALOGY GENERATOR (Static)
+        function generateAnalogy(topic) {
+            const outputId = topic.includes('Confocal') || topic.includes('TEM') ? 'analogy-output-see' : 'analogy-output';
+            const outputDiv = document.getElementById(outputId);
+            outputDiv.classList.remove('hidden');
+            outputDiv.innerHTML = "Searching analogy database...";
+            
+            setTimeout(() => {
+                let analogy = "";
+                if(topic === 'MACS') analogy = "Think of it like finding a needle in a haystack using a giant magnet.";
+                else if(topic === 'FACS') analogy = "Think of it like a high-speed factory robot sorting red and green M&Ms one by one.";
+                else if(topic === 'Laser') analogy = "Think of it like using a precise scalpel made of light to cut a single person out of a group photo.";
+                else if(topic.includes('Confocal')) analogy = "Think of it like a CT scan for a cell; it takes optical slices so you can see inside 3D structures clearly.";
+                else if(topic.includes('TEM')) analogy = "TEM is like an X-ray (seeing inside), while SEM is like a 3D topographic map (seeing the surface bumps).";
+                
+                outputDiv.innerHTML = `<strong>${topic}:</strong> ${analogy}`;
+            }, 500);
+        }
+
+        // 3. BIO COMPARATOR (Static)
+        function runComparison() {
+            const t1 = document.getElementById('compare-1').value.toLowerCase();
+            const t2 = document.getElementById('compare-2').value.toLowerCase();
+            const resultDiv = document.getElementById('comparison-result');
+            if (!t1 || !t2) return;
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = "Comparing...";
+
+            setTimeout(() => {
+                let res = "";
+                if ((t1.includes('cilia') && t2.includes('flagella')) || (t2.includes('cilia') && t1.includes('flagella'))) {
+                    res = "<ul><li><b>Difference:</b> Cilia are short and numerous (like grass), Flagella are long and few (like tails).</li><li><b>Difference:</b> Cilia move in a coordinated wave; Flagella move in a propeller-like motion.</li><li><b>Similarity:</b> Both have the same 9+2 microtubule arrangement.</li></ul>";
+                } else if ((t1.includes('prok') && t2.includes('euk')) || (t2.includes('prok') && t1.includes('euk'))) {
+                    res = "<ul><li><b>Difference:</b> Prokaryotes have NO nucleus; Eukaryotes have a true nucleus.</li><li><b>Difference:</b> Prokaryotes are tiny (1-5um); Eukaryotes are larger (10-100um).</li><li><b>Similarity:</b> Both have a cell membrane, ribosomes, and DNA.</li></ul>";
+                } else {
+                    res = "<em>Offline database only contains comparisons for 'Prokaryote vs Eukaryote' and 'Cilia vs Flagella'. Please check your notes for other terms.</em>";
+                }
+                resultDiv.innerHTML = res;
+            }, 500);
+        }
+
+        // 4. ORGANELLE CHAT ROLEPLAY (Rule-based)
+        let currentPersona = null;
+
+        function setPersona(persona) {
+            currentPersona = persona;
+            document.getElementById('chat-header').innerHTML = `Chatting with: <span class="text-amber-600">${persona}</span>`;
+            document.getElementById('chat-input').disabled = false;
+            document.getElementById('chat-send').disabled = false;
+            document.getElementById('chat-history').innerHTML = `<div class="chat-bubble chat-ai"><strong>${persona}:</strong> Hello! I am the ${persona}. Ask me about my job!</div>`;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.toLowerCase();
+            if (!msg || !currentPersona) return;
+
+            const history = document.getElementById('chat-history');
+            history.innerHTML += `<div class="chat-bubble chat-user">${input.value}</div>`;
+            input.value = "";
+            history.scrollTop = history.scrollHeight;
+
+            setTimeout(() => {
+                let reply = "";
+                
+                if (currentPersona === 'Nucleus') {
+                    if (msg.includes('job') || msg.includes('function')) reply = "I control EVERYTHING. I hold the DNA blueprints.";
+                    else if (msg.includes('hello')) reply = "State your business. I am busy transcribing RNA.";
+                    else reply = "I am the boss of this cell. Do not forget it.";
+                } else if (currentPersona === 'Mitochondria') {
+                    if (msg.includes('job') || msg.includes('function')) reply = "I make ATP! Power! Energy! I run the Krebs cycle!";
+                    else if (msg.includes('tired')) reply = "Tired? You need more ATP! Eat some glucose!";
+                    else reply = "Powerhouse of the cell! That's me!";
+                } else if (currentPersona === 'Lysosome') {
+                    if (msg.includes('job') || msg.includes('function')) reply = "I digest things. Bacteria, old organelles... I eat them with enzymes.";
+                    else if (msg.includes('hungry')) reply = "I am always hungry. Got any damaged mitochondria to spare?";
+                    else reply = "My pH is acidic. Watch out, or I'll digest you.";
+                }
+                
+                history.innerHTML += `<div class="chat-bubble chat-ai"><strong>${currentPersona}:</strong> ${reply}</div>`;
+                history.scrollTop = history.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
